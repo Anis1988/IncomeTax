@@ -1,0 +1,226 @@
+@import "../style.css";
+
+.route-stage {
+    min-height: 20vh;
+}
+
+.nav-menu.active {
+    display: flex;
+}
+
+.contact-form input[type="radio"] {
+    margin-right: 0.5rem;
+}
+
+.contact-info,
+.contact-form-wrapper,
+.form-group,
+.form-group input,
+.form-group select,
+.form-group textarea {
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.55rem 0;
+        backdrop-filter: blur(8px);
+    }
+
+    .navbar .container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .logo {
+        flex: 1 1 auto;
+        min-width: 0;
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+    }
+
+    .logo img {
+        width: min(230px, 68vw);
+        max-height: 54px;
+        height: auto;
+        margin-right: 0;
+    }
+
+    .theme-toggle {
+        margin-left: auto;
+        margin-right: 0.35rem;
+        padding: 0.42rem 0.65rem;
+        border-radius: 12px;
+    }
+
+    .theme-toggle-text {
+        display: none;
+    }
+
+    .theme-toggle-icon {
+        width: 1.15rem;
+        height: 1.15rem;
+    }
+
+    .hamburger {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+    }
+
+    .hamburger span {
+        width: 22px;
+        height: 3px;
+        margin: 3px 0;
+    }
+
+    .nav-menu {
+        order: 3;
+        flex: 1 0 100%;
+        margin: 0.2rem 0 0;
+        padding: 0.45rem;
+        border-radius: 14px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.08));
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
+        overflow: hidden;
+    }
+
+    :root[data-theme='dark'] .hamburger {
+        border-color: rgba(142, 200, 255, 0.35);
+        background: rgba(7, 20, 33, 0.5);
+    }
+
+    :root[data-theme='dark'] .nav-menu {
+        background: linear-gradient(180deg, rgba(10, 28, 45, 0.95), rgba(8, 22, 36, 0.95));
+        border-color: rgba(142, 200, 255, 0.22);
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu li {
+        width: 100%;
+        list-style: none;
+    }
+
+    .nav-menu a {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        min-height: 46px;
+        padding: 0.85rem 1rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 10px;
+        color: var(--white);
+        background: transparent;
+    }
+
+    .nav-menu li + li {
+        margin-top: 0.35rem;
+    }
+
+    .nav-menu a:hover {
+        color: var(--white);
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-menu a.active {
+        transform: none;
+        box-shadow: none;
+        font-size: 1rem;
+        color: var(--white);
+        background: linear-gradient(135deg, rgba(52, 152, 219, 0.34), rgba(52, 152, 219, 0.18));
+        border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .contact-form-wrapper {
+        width: 100%;
+        padding: 1.5rem;
+    }
+
+    .btn {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    .hero-content,
+    .announcement-card,
+    .service-item,
+    .fact-card,
+    .contact-info,
+    .contact-form-wrapper,
+    .mission-card,
+    .values-list,
+    .expertise-item,
+    .step {
+        overflow-wrap: anywhere;
+    }
+
+    .hero-content p,
+    .announcement-card p,
+    .service-item p,
+    .service-item li,
+    .contact-info p,
+    .contact-item p,
+    .fact-card p,
+    .privacy-content p,
+    .privacy-content li {
+        font-size: 1rem;
+        line-height: 1.68;
+    }
+
+    .announcement-card,
+    .service-item,
+    .fact-card,
+    .contact-form-wrapper,
+    .mission-card,
+    .values-list,
+    .expertise-item,
+    .step {
+        padding: 1.35rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+    }
+
+    .logo img {
+        width: min(205px, 64vw);
+        max-height: 44px;
+    }
+
+    .nav-menu {
+        padding: 0.4rem;
+        border-radius: 12px;
+    }
+
+    .nav-menu a {
+        min-height: 44px;
+        font-size: 0.98rem;
+    }
+
+    .page-hero h1,
+    .hero-content h1 {
+        line-height: 1.18;
+    }
+}
