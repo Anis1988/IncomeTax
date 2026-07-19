@@ -84,6 +84,15 @@ function App() {
         theme={theme}
         onToggleTheme={() => setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'))}
       />
+      <button
+        className="theme-toggle theme-toggle-floating"
+        type="button"
+        aria-label={`Dark mode ${theme === 'dark' ? 'on' : 'off'}`}
+        aria-pressed={theme === 'dark'}
+        onClick={() => setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'))}
+      >
+        <span className="theme-toggle-text">Dark Mode {theme === 'dark' ? 'ON' : 'OFF'}</span>
+      </button>
       <main className="route-stage">
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
@@ -141,17 +150,18 @@ function Navbar({ theme, onToggleTheme }) {
               <span className="sister-link" style={{ fontSize: '0.9rem' }}>Issad Farmers</span>
             </a>
           </li>
+          <li className="nav-theme-item">
+            <button
+              className="theme-toggle nav-theme-toggle"
+              type="button"
+              aria-label={`Dark mode ${theme === 'dark' ? 'on' : 'off'}`}
+              aria-pressed={theme === 'dark'}
+              onClick={onToggleTheme}
+            >
+              <span className="theme-toggle-text">Dark Mode {theme === 'dark' ? 'ON' : 'OFF'}</span>
+            </button>
+          </li>
         </ul>
-        <button
-          className="theme-toggle"
-          type="button"
-          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-          aria-pressed={theme === 'dark'}
-          onClick={onToggleTheme}
-        >
-          <span className="theme-toggle-icon" aria-hidden="true">{theme === 'dark' ? 'M' : 'L'}</span>
-          <span className="theme-toggle-text">{theme === 'dark' ? 'Dark' : 'Light'}</span>
-        </button>
         <button
           className={`hamburger${menuOpen ? ' active' : ''}`}
           type="button"
