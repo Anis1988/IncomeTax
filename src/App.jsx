@@ -664,16 +664,25 @@ function Footer() {
 }
 
 function InstructionModal({ open, onClose }) {
+  useEffect(() => {
+    if (!open) return undefined
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [open, onClose])
+
   return (
-    <div id="instructionModal" className={`modal${open ? ' show' : ''}`} onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <div className="modal-content">
-        <button className="modal-close" type="button" onClick={onClose}>&times;</button>
+    <div id="instructionModal" className={`modal${open ? ' show' : ''}`} aria-hidden={!open} onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+      <div className="modal-content" role="dialog" aria-modal="true" aria-labelledby="instructionModalTitle">
+        <button className="modal-close" type="button" aria-label="Close" onClick={onClose}>&times;</button>
         <div className="modal-body">
-          <h2>Important Instruction for New Clients</h2>
+          <h2 id="instructionModalTitle">Important Instruction for New Clients</h2>
           <p>It is very important that you send an email first with your full name (first name and last name) so we can send you an invite. You may contact us directly by phone or email listed on the website, or use the website form to send a secure message.</p>
         </div>
         <div className="modal-footer">
-          <a className="btn btn-primary" href="https://www.intuit.com" target="_blank" rel="noopener noreferrer" onClick={onClose}>Proceed to Intuit Portal</a>
+          <a className="btn btn-primary" href="https://link.intuit.com/" target="_blank" rel="noopener noreferrer" onClick={onClose}>Proceed to Intuit Portal</a>
           <button className="btn btn-secondary" type="button" onClick={onClose}>Cancel</button>
         </div>
       </div>
